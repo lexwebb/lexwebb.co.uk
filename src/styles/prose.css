@@ -64,8 +64,8 @@
 .prose pre {
   margin: var(--s-5) 0 0;
   padding: 0;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--panel);
+  color: var(--panel-text);
   overflow-x: auto;
 }
 
@@ -89,10 +89,10 @@
   font-size: 13px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  background: var(--ink);
-  color: var(--inverse-muted);
+  background: var(--panel);
+  color: var(--panel-muted);
   padding: var(--s-2) var(--s-5);
-  border-bottom: 1px solid #333;
+  border-bottom: 1px solid var(--panel-rule);
 }
 
 .prose blockquote {

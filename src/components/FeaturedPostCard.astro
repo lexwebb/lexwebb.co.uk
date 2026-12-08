@@ -23,8 +23,8 @@ const { repo, title, summary, href, readingTime } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: var(--s-4);
-    background: var(--ink);
-    color: var(--paper);
+    background: var(--panel);
+    color: var(--panel-text);
     padding: 28px;
     grid-column: 1 / -1;
   }
@@ -35,7 +35,7 @@ const { repo, title, summary, href, readingTime } = Astro.props;
 
   .repo,
   .reading {
-    color: var(--inverse-muted);
+    color: var(--panel-muted);
   }
 
   .title {
@@ -48,7 +48,7 @@ const { repo, title, summary, href, readingTime } = Astro.props;
   }
 
   .summary {
-    color: var(--inverse-muted);
+    color: var(--panel-muted);
     max-width: 40ch;
   }
 

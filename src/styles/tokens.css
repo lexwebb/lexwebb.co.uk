@@ -1,5 +1,7 @@
 :root {
-  /* colour */
+  color-scheme: light dark;
+
+  /* colour — light */
   --ink: #0a0a0a;
   --paper: #ffffff;
   --muted: #4a4a4a;
@@ -7,6 +9,11 @@
   --code-bg: #f0f0ec;
   --grid-fill: #e4e4e0;
   --accent: #ff3b00;
+  /* panels that stay “ink blocks” in both themes (not pure black in dark) */
+  --panel: #141311;
+  --panel-text: #f2f0eb;
+  --panel-muted: #b7b2a8;
+  --panel-rule: #3a3834;
 
   /* type families */
   --font-display: 'Space Grotesk', system-ui, sans-serif;
@@ -28,6 +35,26 @@
   --s-5: 24px;
   --s-6: 40px;
   --s-7: 56px;
+}
+
+/*
+  Automatic dark mode prototype.
+  Warm charcoal paper — not #000 — so pages still feel printed, just night-lit.
+*/
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ebe8e1;
+    --paper: #1c1b19;
+    --muted: #a39e94;
+    --inverse-muted: #9a948a;
+    --code-bg: #2a2825;
+    --grid-fill: #2e2c28;
+    --accent: #ff5c33;
+    --panel: #121110;
+    --panel-text: #ebe8e1;
+    --panel-muted: #a39e94;
+    --panel-rule: #3a3834;
+  }
 }
 
 @media (max-width: 639px) {
