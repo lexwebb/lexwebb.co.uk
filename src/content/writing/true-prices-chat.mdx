@@ -1,0 +1,60 @@
+---
+title: "Building chat for True Prices"
+summary: "The assistant started as a site. Now it shows up in web, messaging, and voice. Getting there was mostly iteration under a mean cost-speed-capability triangle."
+date: 2026-12-08
+tags: [ai, tooling]
+featured: false
+commits: []
+work: true
+draft: false
+---
+
+At [True Prices](https://trueprices.com/en-us) the job is simple to say and hard to ship: help someone spend less without turning the product into a science fair.
+
+I work on the chat assistant that sits in that product. For a long time the useful version lived mainly on the web. Now it also shows up through messaging surfaces and voice. Same product idea, more doors into it. That spread is why I wanted to write this down.
+
+This post stays in public language on purpose. No vendor laundry lists. No pricing tables. No “here is the architecture diagram.” Just what it felt like to build.
+
+## The triangle we could not dodge
+
+Every serious assistant lives inside the same ugly triangle: cost, speed, and capability. Push one corner and the others complain.
+
+Make answers richer and the bill climbs, or the wait stretches, or both. Make it cheap and fast and it starts sounding thin. Make it thorough and people stare at a spinner long enough to open a different tab.
+
+We spent a lot of energy refusing to pretend two corners were enough. Budget mattered. Latency mattered. The assistant still had to be useful for real shopping, travel, bills, and the rest of what True Prices covers. That fight never fully ends. You just get better at noticing when a change secretly spent the wrong currency.
+
+The useful discipline was naming the trade out loud before shipping it. “This is faster and cheaper, and here is what we gave up.” “This is smarter, and here is what it costs in wait and money.” Vague optimism is how you wake up with an assistant that feels magical in a demo and rude in production.
+
+## Iteration beat the clever first draft
+
+It did not start as a distributed system with many entrypoints. It started as something closer to a single site on Vercel: a place to prove the chat was worth building at all.
+
+That was the right shape for learning. Wrong shape for “web, messaging, and voice should all feel like the same product.” Each new door brought its own timing, failure modes, and expectations. A reply that feels fine in a browser can feel broken in a message thread. A pause that is invisible on a page is painful when you are holding a phone to your ear.
+
+So we iterated. Features landed, got used, got embarrassing, got rewritten. Entry points multiplied. The backend and frontend became a serverless-shaped system with more than one way in, instead of one app pretending it could stretch forever.
+
+I keep coming back to that as the real lesson. The first architecture is a hypothesis. The product teaches you which hypothesis was polite fiction.
+
+## Voice is where the triangle gets personal
+
+Text chat is hard. Voice chat is the same hard problems plus a room full of audio gremlins.
+
+Silence detection sounds easy until a quiet speaker, a noisy street, or a polite pause gets classified as “they are done” or “they are still talking” at the wrong time. Noise cancellation helps until it also eats the consonants you needed. Interrupts are what make voice feel human, and also what make state machines cry. Coordinating the audio engine with the rest of the turn (when to listen, when to speak, when to cancel, when to recover) is the kind of work that looks small on a roadmap and eats weeks.
+
+I am not going to name the stack. I will say this: if you think voice is “chat plus a microphone,” you are about to learn an expensive hobby.
+
+The surprising part was not that voice was hard. It was how quickly voice bugs became product bugs. A bad interrupt is not a media issue to the person on the call. It is “this assistant does not respect me.” That raised the bar for everything else. Once you have heard the product fail socially, you get less patient with text-only roughness too.
+
+## Many doors, one job
+
+Web is still a home base. Messaging matters because that is where people already are. Voice matters because hands-free and “just ask” are not a niche.
+
+Keeping those doors aligned is less about sharing every widget and more about sharing judgement. Same idea of a turn. Same idea of when the assistant should wait. Same idea of what a useful answer looks like for True Prices, even when the chrome changes.
+
+Public product pages can show what the company is aiming at. The [agent setup](https://trueprices.com/en-us/agent-setup) side is another door into the same price-check mindset. The chat work I care about is the conversational path people use when they do not want to become procurement experts before lunch.
+
+## So far
+
+I am proud that the assistant is no longer trapped in one surface. I am more suspicious of one-shot architectures than I was when we started. Iteration was not a slogan. It was the only way the triangle stayed honest as the entry points grew.
+
+Voice still has sharp edges. Cost and speed still argue with capability every week. That is fine. The product is in a better place than the first Vercel-shaped version had any right to expect, and the path there was mostly: ship, listen, rewrite, repeat.
