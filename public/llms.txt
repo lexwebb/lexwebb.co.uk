@@ -1,6 +1,6 @@
 # Lex Southin-Webb
 
-> Personal site for Lex Southin-Webb, software developer at ChaChing (True Prices). Day job: Milton chat agent, multi-modal messaging, and Open Data. Off the clock: Quartermaster, Halyrd, game development, and homelab.
+> Software developer at ChaChing (True Prices) working on chat, messaging, and Open Data. Personal essays on local AI, tools, Linux, and games.
 
 This is a personal site. Work-related writing is intentionally non-proprietary and vague on internals.
 

@@ -13,6 +13,8 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  /** Optional shorter description for Open Graph / Twitter cards. */
+  ogDescription?: string;
   active?: NavActive;
   ogImage?: string;
   ogType?: 'website' | 'article';
@@ -24,6 +26,7 @@ interface Props {
 const {
   title = site.title,
   description = site.description,
+  ogDescription = site.ogDescription,
   active,
   ogImage = '/og.svg',
   ogType = 'website',
@@ -32,7 +35,9 @@ const {
   jsonLd,
 } = Astro.props;
 
-const fullTitle = title === site.title ? title : `${title} · ${site.name}`;
+const isHomeTitle = title === site.title || title === site.name;
+const fullTitle = isHomeTitle ? site.title : `${title} · ${site.name}`;
+const socialDescription = ogDescription ?? description;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const ogImageUrl = new URL(ogImage, site.url).toString();
 const publishedIso =
@@ -49,18 +54,25 @@ const jsonLdBlocks = jsonLd
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={site.locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={authorName} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="format-detection" content="telephone=no" />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={site.locale} href={canonical} />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM site map" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={socialDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImageUrl} />
     {
@@ -75,7 +87,7 @@ const jsonLdBlocks = jsonLd
     }
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={socialDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     {
       jsonLdBlocks.map((block) => (
