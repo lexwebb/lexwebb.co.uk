@@ -6,23 +6,20 @@ import React from "react";
 import Markdown from "../../../components/Markdown";
 import Page from "../../../components/Page";
 import YoutubeCard from "../../../components/YoutubeCard";
-import { trpc } from "../../../utils/trpc";
+import { getLatestVideo, Video } from "../../../utils/latestVideo";
 
 interface Props {
   markdown: string;
+  video: Video | null;
 }
 
-const TheIntrepid: NextPage<Props> = ({ markdown }) => {
-  const videos = trpc.youtube.getUploads.useQuery();
-  const notShorts = videos.data?.items?.filter((v) => v.snippet?.description);
-
-  const latestVideo = notShorts?.[0];
+const TheIntrepid: NextPage<Props> = ({ markdown, video }) => {
   return (
     <Page name="The Intrepid">
       <Markdown
         markdown={markdown}
         embed={{
-          latestVideo: <YoutubeCard video={latestVideo} />,
+          latestVideo: video ? <YoutubeCard video={video} /> : <></>,
         }}
       />
     </Page>
@@ -32,6 +29,7 @@ const TheIntrepid: NextPage<Props> = ({ markdown }) => {
 export async function getStaticProps() {
   return {
     props: {
+      video: await getLatestVideo(),
       markdown: fs.readFileSync(
         "copy/games/the-intrepid-introduction.md",
         "utf8"

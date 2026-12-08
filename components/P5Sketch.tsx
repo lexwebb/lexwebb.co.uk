@@ -29,6 +29,9 @@ const P5Sketch: React.FC<ComponentProps> = ({ setup, draw, ...props }) => {
     draw(p5);
   };
 
+  // p5 runs setup once, so wait until the container has been measured
+  if (!width || !height) return null;
+
   return <Sketch setup={defaultSetup} draw={defaultDraw} {...props} />;
 };
 

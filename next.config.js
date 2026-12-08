@@ -2,13 +2,8 @@
 const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
-  images: {
-    remotePatterns: [
-      {
-        hostname: "i.ytimg.com",
-      },
-    ],
-  },
+  output: "export",
+  images: { unoptimized: true },
 };
 
 module.exports = nextConfig;
