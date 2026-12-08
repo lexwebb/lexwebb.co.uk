@@ -15,6 +15,10 @@ interface Props {
   description?: string;
   active?: NavActive;
   ogImage?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: Date | string;
+  authorName?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
@@ -22,10 +26,26 @@ const {
   description = site.description,
   active,
   ogImage = '/og.svg',
+  ogType = 'website',
+  publishedTime,
+  authorName = site.name,
+  jsonLd,
 } = Astro.props;
 
 const fullTitle = title === site.title ? title : `${title} · ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
+const ogImageUrl = new URL(ogImage, site.url).toString();
+const publishedIso =
+  publishedTime instanceof Date
+    ? publishedTime.toISOString()
+    : publishedTime
+      ? new Date(publishedTime).toISOString()
+      : undefined;
+const jsonLdBlocks = jsonLd
+  ? Array.isArray(jsonLd)
+    ? jsonLd
+    : [jsonLd]
+  : [];
 ---
 
 <!doctype html>
@@ -38,16 +58,30 @@ const canonical = new URL(Astro.url.pathname, site.url).toString();
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate icon" href="/favicon.ico" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL(ogImage, site.url).toString()} />
+    <meta property="og:image" content={ogImageUrl} />
+    {
+      ogType === 'article' && publishedIso && (
+        <meta property="article:published_time" content={publishedIso} />
+      )
+    }
+    {
+      ogType === 'article' && (
+        <meta property="article:author" content={authorName} />
+      )
+    }
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(ogImage, site.url).toString()} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    {
+      jsonLdBlocks.map((block) => (
+        <script type="application/ld+json" set:html={JSON.stringify(block)} />
+      ))
+    }
   </head>
   <body>
     <SiteHeader client:load active={active} />

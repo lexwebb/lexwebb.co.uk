@@ -1,0 +1,34 @@
+# Lex Southin-Webb
+
+> Personal site for Lex Southin-Webb, software developer at ChaChing (True Prices). Day job: Milton chat agent, multi-modal messaging, and Open Data. Off the clock: Quartermaster, Halyrd, game development, and homelab.
+
+This is a personal site. Work-related writing is intentionally non-proprietary and vague on internals.
+
+## Site map
+
+- Home: https://lexwebb.co.uk/
+- Writing index: https://lexwebb.co.uk/writing/
+- CV: https://lexwebb.co.uk/cv/
+- Projects: https://lexwebb.co.uk/projects/quartermaster/, https://lexwebb.co.uk/projects/halyrd/, https://lexwebb.co.uk/projects/go-critical/, https://lexwebb.co.uk/projects/adventure-mind/
+
+## Writing
+
+Essays about building tools, local AI, desktop Linux, games, and day-job product work (public language only).
+
+- https://lexwebb.co.uk/writing/true-prices-chat/
+- https://lexwebb.co.uk/writing/windows-to-omarchy/
+- https://lexwebb.co.uk/writing/homelab-without-a-paas/
+- https://lexwebb.co.uk/writing/dropping-ollama/
+- https://lexwebb.co.uk/writing/from-code-triage-to-halyrd/
+- https://lexwebb.co.uk/writing/small-tools-for-claude-code/
+- https://lexwebb.co.uk/writing/sonomux-audio-graph/
+- https://lexwebb.co.uk/writing/motorcycle-eink-hud/
+- https://lexwebb.co.uk/writing/go-critical/
+- https://lexwebb.co.uk/writing/adventure-mind/
+
+## Optional
+
+- Sitemap: https://lexwebb.co.uk/sitemap-index.xml
+- GitHub: https://github.com/lexwebb
+- LinkedIn: https://www.linkedin.com/in/lex-southin-webb-76b582103/
+- YouTube: https://www.youtube.com/@InfiniteBoxStudios

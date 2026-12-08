@@ -5,6 +5,7 @@ import Tag from '../../components/Tag.astro';
 import Prose from '../../components/Prose.astro';
 import { getPublishedPosts } from '../../lib/posts';
 import { publicGithubUrl } from '../../lib/github-repo';
+import { site } from '../../data/site';
 import { render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -27,12 +28,35 @@ const showBuiltFrom = Boolean(publicRepoUrl) && post.data.commits.length > 0;
 const CommitList = showBuiltFrom
   ? (await import('../../components/CommitList.astro')).default
   : null;
+const canonical = new URL(`/writing/${post.id}/`, site.url).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.summary,
+  datePublished: post.data.date.toISOString(),
+  author: {
+    '@type': 'Person',
+    name: site.name,
+    url: site.url,
+  },
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonical,
+  },
+  url: canonical,
+  image: new URL('/og.svg', site.url).toString(),
+};
 ---
 
 <BaseLayout
   title={post.data.title}
   description={post.data.summary}
   active="writing"
+  ogType="article"
+  publishedTime={post.data.date}
+  authorName={site.name}
+  jsonLd={jsonLd}
 >
   <article class="container post">
     <header class="post-hero">

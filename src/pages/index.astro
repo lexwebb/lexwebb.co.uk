@@ -16,9 +16,31 @@ const posts = await getPublishedPosts();
 const featured = getFeaturedPost(posts);
 const recent = posts.filter((post) => post.id !== featured?.id).slice(0, 4);
 const sortedProjects = await getProjects();
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: site.name,
+    url: site.url,
+    description: site.description,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    url: site.url,
+    email: site.email,
+    jobTitle: 'Software developer',
+    worksFor: {
+      '@type': 'Organization',
+      name: 'ChaChing (True Prices)',
+    },
+    sameAs: [site.links.github, site.links.linkedin, site.links.youtube],
+  },
+];
 ---
 
-<BaseLayout>
+<BaseLayout jsonLd={jsonLd}>
   <section class="hero container">
     <h1 class="type-display-xl name">
       <span class="line">Lex</span>
