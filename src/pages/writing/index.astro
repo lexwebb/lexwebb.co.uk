@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import WritingFilter from '../../components/WritingFilter';
+import { getPublishedPosts } from '../../lib/posts';
+
+const posts = await getPublishedPosts();
+const filterPosts = posts.map((post) => ({
+  id: post.id,
+  href: `/writing/${post.id}`,
+  title: post.data.title,
+  summary: post.data.summary,
+  repo: post.data.repo,
+  tags: post.data.tags,
+  readingTime: post.readingTime,
+}));
+
+const repos = [...new Set(posts.map((post) => post.data.repo).filter(Boolean))] as string[];
+const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
+---
+
+<BaseLayout title="Writing" active="writing" description="Notes from commits, projects, and day-job work.">
+  <section class="container page-hero">
+    <SectionLabel index={3} title="Writing" />
+    <h1 class="type-display-l">Writing</h1>
+    <p class="type-lead">
+      Posts drafted from commit history and rewritten in my own voice.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <WritingFilter client:load posts={filterPosts} repos={repos} tags={tags} />
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding-block: var(--s-7) var(--s-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+
+  .type-lead {
+    max-width: 36ch;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,137 @@
+.prose {
+  font-family: var(--font-body);
+  font-size: 19px;
+  line-height: 1.65;
+  counter-reset: prose-h2;
+}
+
+.prose > * + * {
+  margin-top: var(--s-5);
+}
+
+.prose p + p {
+  margin-top: 28px;
+}
+
+.prose h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: var(--s-7) 0 var(--s-4);
+  counter-increment: prose-h2;
+}
+
+.prose h2::before {
+  content: counter(prose-h2, decimal-leading-zero) ' ';
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-right: var(--s-2);
+  vertical-align: middle;
+}
+
+.prose h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: var(--s-6) 0 var(--s-3);
+}
+
+.prose p {
+  margin: 0;
+}
+
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+}
+
+.prose pre {
+  margin: var(--s-5) 0 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--paper);
+  overflow-x: auto;
+}
+
+.prose pre code {
+  display: block;
+  background: transparent;
+  color: inherit;
+  padding: var(--s-4) var(--s-5);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.prose figure {
+  margin: var(--s-5) 0 0;
+}
+
+.prose figcaption,
+.prose pre[data-caption]::before {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--ink);
+  color: var(--inverse-muted);
+  padding: var(--s-2) var(--s-5);
+  border-bottom: 1px solid #333;
+}
+
+.prose blockquote {
+  margin: var(--s-6) 0;
+  padding-left: var(--s-4);
+  border-left: 6px solid var(--accent);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.prose blockquote p {
+  margin: 0;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.prose li + li {
+  margin-top: var(--s-2);
+}
+
+.prose hr {
+  border: 0;
+  border-top: var(--rule-row);
+  margin: var(--s-6) 0;
+}
+
+@media (max-width: 639px) {
+  .prose h2 {
+    font-size: 32px;
+  }
+
+  .prose blockquote {
+    font-size: 22px;
+  }
+}

@@ -1,0 +1,79 @@
+---
+title: "From Code Triage to Halyrd"
+summary: "I built a local PR dashboard so review threads would stop eating my evenings. Then I had to decide how much of my source tree I was willing to hand to the ‘smart’ part."
+date: 2026-09-22
+repo: lexwebb/code-triage
+tags: [ai, tooling]
+featured: false
+commits:
+  - sha: ce420ee
+    message: "feat: add CI status integration and Railway hosting roadmap"
+    url: https://github.com/lexwebb/code-triage/commit/ce420ee
+  - sha: 9ba817f
+    message: "feat: PR assistant batch fix (one Claude run, one push)"
+    url: https://github.com/lexwebb/code-triage/commit/9ba817f
+  - sha: 87ba05b
+    message: "feat: PR companion chat, fix recovery, and related UI"
+    url: https://github.com/lexwebb/code-triage/commit/87ba05b
+  - sha: 051dc4c
+    message: "fix(web): recover SSE streams after disconnect"
+    url: https://github.com/lexwebb/code-triage/commit/051dc4c
+work: false
+draft: false
+---
+
+Review comments used to colonise the evening. A ping, a tab, a thread I half remembered, CI failing after I thought I was done. I did not need another inbox. I needed one place that matched how the work actually arrives: messy, interrupt-driven, and weirdly easy to lose track of once the browser tally climbs.
+
+Code Triage started as that selfish tool. Point it at `~/src`, open a local page, see the pull requests that need me, get help understanding comments, act without opening twelve browsers. `npx code-triage` was enough to ship the idea.
+
+The first useful night was ordinary. One dashboard, a handful of PRs, comments that finally sat next to the code they were about. I closed the laptop earlier than usual. That is the kind of win that makes you keep building.
+
+## When help gets greedy
+
+Once the dashboard existed, I wanted more. Talk through a knotty review in one place. Apply a handful of fixes without whack-a-mole commits. Survive a dropped connection without losing the plot. Show CI next to the comments so I was not alt-tabbing into failure theatre.
+
+Each request was reasonable. Together they turned a weekend script into something with opinions about my workflow. The public repo grew companion chat, batch fixes, recovery when a run died halfway, the usual scars of a tool you actually use.
+
+That was good. It was also the moment I started caring where the smart bits ran.
+
+Features have a way of smuggling assumptions. “Just clone the repo into the helper” sounds small in a design note. It is not small when the helper lives somewhere you do not physically touch. I kept adding convenience and quietly widening how much a mistake could touch.
+
+## The uncomfortable bit
+
+The more the assistant can do, the more of your tree it needs to see. Convenience has a habit of shipping clones to whoever hosts the “helpful” half. Fine for a public demo. Less fine when the repos are the ones I would not paste into a random chat box.
+
+[Halyrd](/projects/halyrd) is the private continuation of the same itch. Same job (triage, drafts, fixes) with a harder line: keep the clone and the heavy lifting on a machine I touch, even if some coordination lives elsewhere. Local runners, worktrees, my own AI CLI on my side of the fence.
+
+Code Triage stays the public root of the idea. You can still run it, screenshot it, read the commits. Halyrd is where I stopped pretending every workflow wants the same trust model as a toy.
+
+The split is not branding. It is an admission that demos and daily drivers want different compromises. Public Code Triage can be friendly and a little naive. Halyrd has to be boring about where disks live.
+
+## What I got wrong at first
+
+I optimised for “open localhost and feel clever.” That got me a useful UI fast. It did not ask whether I was happy with the data path once the UI got ambitious. Redrawing that line later cost more than drawing it early would have.
+
+I also chased hosting too soon. There was a Railway-shaped chapter. Bringing Halyrd onto the homelab later (see the [homelab post](/writing/homelab-without-a-paas)) was less about ideology and more about knowing which disk the database lives on.
+
+Streaming was another teacher. Recovering an SSE session after a blip sounds like plumbing. It is really about trust: if the assistant can spend twenty minutes on a fix, losing the thread mid-way trains you not to start. The recovery work was me refusing to accept flaky as normal.
+
+Batch fixes taught a similar lesson. One Claude run, one push beats a trail of tiny commits that make the PR harder to read than the bug was. The tool had to respect review as a social object, not just a file tree.
+
+## How I use it now
+
+Most days Halyrd is a triage surface, not a magic invent-the-patch button. I still read the comments. I still decide what to accept. The win is context in one place and help that stays on my side of the fence when I ask for it.
+
+When I am unsure about a suggestion, I treat it like a junior PR: useful draft, not gospel. That attitude kept me from outsourcing judgement just because the UI made acting easy.
+
+## What I refuse to blur again
+
+I refuse to blur “helpful demo” and “daily driver” in the same binary. If a feature needs my private tree, it belongs on a machine I can point at. If a feature is for strangers evaluating the idea, it can stay public and constrained.
+
+I also refuse to treat hosting convenience as neutral. Where the database sleeps is a product decision. Railway was fine while it was. Homelab is better for this particular app because I open the wrong drawer less often when I know which drawer it is.
+
+The UI can keep getting sharper. The trust line stays dull and explicit.
+
+## So far
+
+I still want help on reviews. I want it without treating every repo as public-adjacent. The learning was not “build a cockpit.” It was “decide the trust boundary before the feature list makes the decision for you.”
+
+Code Triage proved the workflow. Halyrd is me living with the consequences on purpose.

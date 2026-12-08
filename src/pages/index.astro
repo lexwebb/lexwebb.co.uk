@@ -1,0 +1,194 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import MetaRow from '../components/MetaRow.astro';
+import WorkTile from '../components/WorkTile.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import PostCard from '../components/PostCard.astro';
+import FeaturedPostCard from '../components/FeaturedPostCard.astro';
+import ExternalLink from '../components/ExternalLink.astro';
+import { work } from '../data/work';
+import { site } from '../data/site';
+import { getFeaturedPost, getPublishedPosts } from '../lib/posts';
+import { getProjects } from '../lib/projects';
+
+const posts = await getPublishedPosts();
+const featured = getFeaturedPost(posts);
+const recent = posts.filter((post) => post.id !== featured?.id).slice(0, 4);
+const sortedProjects = await getProjects();
+---
+
+<BaseLayout>
+  <section class="hero container">
+    <h1 class="type-display-xl name">
+      <span class="line">Lex</span>
+      <span class="line"
+        >Southin<span class="name-accent">–</span></span
+      >
+      <span class="line">Webb</span>
+    </h1>
+
+    <div class="hero-grid">
+      <p class="type-lead intro">{site.hero.intro}</p>
+      <div class="hero-meta">
+        <MetaRow label="Now" value={site.hero.now} />
+        <MetaRow label="Building" value={site.hero.building} />
+        <MetaRow label="Making" value={site.hero.making} />
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="section">
+    <div class="container section-grid">
+      <div class="section-label-col">
+        <SectionLabel index={1} title="Work" />
+      </div>
+      <div class="section-content-col work-grid">
+        {work.map((item) => <WorkTile {...item} />)}
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container section-grid">
+      <div class="section-label-col">
+        <SectionLabel index={2} title="Projects" />
+      </div>
+      <div class="section-content-col">
+        {
+          sortedProjects.map((project, i) => (
+            <ProjectRow
+              index={i + 1}
+              name={project.data.name}
+              description={project.data.summary}
+              tag={project.data.tag}
+              href={project.href}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="writing" class="section">
+    <div class="container section-grid">
+      <div class="section-label-col">
+        <SectionLabel index={3} title="Writing" />
+        <p class="type-body writing-more">
+          <ExternalLink href="/writing">All posts</ExternalLink>
+        </p>
+      </div>
+      <div class="section-content-col writing-grid">
+        {
+          featured && (
+            <FeaturedPostCard
+              repo={featured.data.repo}
+              title={featured.data.title}
+              summary={featured.data.summary}
+              href={`/writing/${featured.id}`}
+              readingTime={featured.readingTime}
+            />
+          )
+        }
+        {
+          recent.map((post) => (
+            <PostCard
+              repo={post.data.repo}
+              title={post.data.title}
+              summary={post.data.summary}
+              href={`/writing/${post.id}`}
+              readingTime={post.readingTime}
+            />
+          ))
+        }
+        {
+          posts.length === 0 && (
+            <p class="type-body empty">Writing coming soon.</p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: var(--s-7) var(--s-6);
+  }
+
+  .name {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: var(--s-6);
+  }
+
+  @media (min-width: 640px) {
+    .name {
+      display: block;
+    }
+
+    .name .line {
+      display: inline;
+    }
+
+    .name .line + .line::before {
+      content: ' ';
+    }
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gutter);
+    align-items: start;
+  }
+
+  .intro {
+    grid-column: span 7;
+    max-width: 28ch;
+  }
+
+  .hero-meta {
+    grid-column: span 5;
+  }
+
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+
+  .writing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gutter);
+  }
+
+  .writing-more {
+    margin-top: var(--s-4);
+    color: var(--muted);
+  }
+
+  .empty {
+    color: var(--muted);
+    grid-column: 1 / -1;
+  }
+
+  @media (max-width: 1023px) {
+    .intro,
+    .hero-meta {
+      grid-column: 1 / -1;
+    }
+
+    .work-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 639px) {
+    .work-grid,
+    .writing-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

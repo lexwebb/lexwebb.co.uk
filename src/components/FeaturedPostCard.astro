@@ -1,0 +1,60 @@
+---
+interface Props {
+  repo?: string;
+  title: string;
+  summary: string;
+  href: string;
+  readingTime?: string;
+}
+
+const { repo, title, summary, href, readingTime } = Astro.props;
+---
+
+<a class="featured-card" href={href}>
+  <p class="type-label featured">Featured</p>
+  {repo && <p class="type-meta repo">{repo}</p>}
+  <h3 class="title link-title">{title}</h3>
+  <p class="type-lead summary">{summary}</p>
+  {readingTime && <p class="type-meta reading">{readingTime}</p>}
+</a>
+
+<style>
+  .featured-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 28px;
+    grid-column: 1 / -1;
+  }
+
+  .featured {
+    color: var(--accent);
+  }
+
+  .repo,
+  .reading {
+    color: var(--inverse-muted);
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin: 0;
+  }
+
+  .summary {
+    color: var(--inverse-muted);
+    max-width: 40ch;
+  }
+
+  @media (max-width: 639px) {
+    .title {
+      font-size: 36px;
+    }
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<span class:list={['tag', 'type-meta', className]}><slot /></span>
+
+<style>
+  .tag {
+    display: inline-block;
+    border: 1px solid var(--ink);
+    padding: 2px 8px;
+    white-space: nowrap;
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+import ExternalLink from './ExternalLink.astro';
+
+interface Commit {
+  sha: string;
+  message: string;
+  url?: string;
+}
+
+interface Props {
+  commits: Commit[];
+  repoUrl?: string;
+}
+
+const { commits, repoUrl } = Astro.props;
+---
+
+<aside class="commit-list">
+  <p class="type-label heading">Built from</p>
+  {
+    commits.length === 0 ? (
+      <p class="type-meta empty">No commits linked.</p>
+    ) : (
+      <ul>
+        {commits.map((commit) => {
+          const short = commit.sha.slice(0, 7);
+          const href = commit.url;
+          return (
+            <li class="type-meta">
+              {href ? (
+                <a href={href} rel="noopener noreferrer" target="_blank">
+                  <span class="sha">{short}</span>
+                  <span class="message">{commit.message}</span>
+                </a>
+              ) : (
+                <>
+                  <span class="sha">{short}</span>
+                  <span class="message">{commit.message}</span>
+                </>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    )
+  }
+  {
+    repoUrl && (
+      <p class="repo-link">
+        <ExternalLink href={repoUrl}>View repository</ExternalLink>
+      </p>
+    )
+  }
+</aside>
+
+<style>
+  .commit-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+  }
+
+  .heading {
+    color: var(--muted);
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  li {
+    border-top: var(--rule-row);
+    padding-block: var(--s-3);
+  }
+
+  li a {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: var(--s-3);
+  }
+
+  li:not(:has(a)) {
+    display: grid;
+    grid-template-columns: 4.5rem 1fr;
+    gap: var(--s-3);
+  }
+
+  .sha {
+    color: var(--muted);
+  }
+
+  .empty {
+    color: var(--muted);
+  }
+
+  .repo-link {
+    margin: 0;
+    padding-top: var(--s-2);
+  }
+</style>

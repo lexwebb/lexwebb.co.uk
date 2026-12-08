@@ -1,0 +1,35 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import { site } from '../data/site';
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="type-label">Lex Southin<span class="name-accent">–</span>Webb</p>
+    <div class="links type-label">
+      <ExternalLink href={site.links.github}>GitHub</ExternalLink>
+      <ExternalLink href={site.links.linkedin}>LinkedIn</ExternalLink>
+      <ExternalLink href={site.links.youtube}>YouTube</ExternalLink>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: var(--rule-section);
+    padding-block: var(--s-6);
+    margin-top: var(--s-7);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-5);
+    flex-wrap: wrap;
+  }
+
+  .links {
+    display: flex;
+    gap: var(--s-5);
+  }
+</style>

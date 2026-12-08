@@ -1,0 +1,81 @@
+---
+title: "Small tools around Claude Code"
+summary: "Not every friction needs a platform. A Zellij plugin and a Slack doorbell fixed two daily annoyances and then wisely stopped growing."
+date: 2026-11-11
+repo: lexwebb/zellij-claude
+tags: [ai, tooling]
+featured: false
+commits:
+  - sha: 0ff0848
+    message: "Add GitHub Actions release workflow"
+    url: https://github.com/lexwebb/zellij-claude/commit/0ff0848
+  - sha: 27c5017
+    message: "zellij plugin for displaying claude code sessions across the terminal"
+    url: https://github.com/lexwebb/zellij-claude/commit/27c5017
+  - sha: ff48c75
+    message: "fix(hooks): filter at command level instead of if field"
+    url: https://github.com/lexwebb/claude-slack-pr-plugin/commit/ff48c75
+  - sha: 7283c84
+    message: "feat: add interactive setup wizard skill"
+    url: https://github.com/lexwebb/claude-slack-pr-plugin/commit/7283c84
+work: false
+draft: false
+---
+
+I spend a lot of time on ambitious agent projects. Some days the win is smaller: remove one friction I hit twenty times before lunch, then leave it alone.
+
+Two of those sat next to Claude Code without trying to become it. They earn their keep by being forgettable once installed, which is a higher compliment than it sounds.
+
+That sentence is doing more work than it looks. The hard part is not writing a plugin. The hard part is noticing a repeated annoyance, fixing only that, and not celebrating by inventing a roadmap.
+
+## Finding the session that is waiting
+
+I run Claude in Zellij. Sessions multiply. One is thinking, one is idle, one is blocked on permission, and I am squinting at panes like it is archaeology.
+
+[zellij-claude](https://github.com/lexwebb/zellij-claude) is a small plugin: show me what is running, what needs me, let me jump. Filter by name when the circus gets large. Poll often enough to feel live. No new worldview, just a map of the mess I already made.
+
+The first version was enough to change the day. That is the danger signal for me: the urge to add dashboards, history, themes. I tried to notice the urge and go make tea instead.
+
+Before the plugin, my “workflow” was scrolling and guessing. After it, the question became simple: which session is blocked on me? Everything else could wait. Tools that answer one question well beat tools that answer twelve questions badly.
+
+I still almost overbuilt it. A status history sounded responsible. A theme pack sounded fun. Both would have turned a map into a product. The plugin’s job is to disappear once I have jumped.
+
+## Shipping where humans look
+
+When Claude opens a pull request or pushes again on my behalf, the team should not depend on me pasting a URL into Slack. A [Claude Code plugin](https://github.com/lexwebb/claude-slack-pr-plugin) posts the first message and threads updates underneath. Setup is a short wizard. You can filter orgs so work noise stays out of personal channels.
+
+Again: a doorbell, not a notification platform. If it needs a roadmap, it has already lost.
+
+The wizard mattered more than I expected. A tool that needs a README pilgrimage will not get installed on a busy Tuesday. Walk someone through tokens and channels once, then get out of the way.
+
+Filtering was the other quiet requirement. Without it, personal Slack becomes a firehose of work bots, or work Slack becomes a museum of hobby repos. The plugin had to know which doorbells belong on which doors.
+
+Threading updates under the first message keeps the channel readable. A new top-level ping for every push is how you train people to mute you. I have muted people for less.
+
+## The urge to grow them
+
+Both tools got the same disease early: “while I’m here.” While I’m here, add metrics. While I’m here, add a web UI. While I’m here, make it generic for every agent runner on earth.
+
+“While I’m here” is how evening fixes become month-long side quests. I started asking a meaner question: if I stop after the annoyance is gone, will Monday still be better? If yes, stop.
+
+Release plumbing for the Zellij plugin was enough “real software” ceremony. Hooks and filters for the Slack plugin were enough edge-case care. Beyond that, polish was vanity.
+
+## Why these matter next to the big tools
+
+Quartermaster-sized projects train you to reach for architecture. These plugins trained the opposite muscle. If the job is “see” or “announce,” a disappearing tool beats a product that wants weekly milestones.
+
+I still build big things. I try to notice when the honest fix fits in an evening, and to treat “done” as a feature.
+
+Big tools absorb identity. Small tools should not. Nobody needs to join a Discord for a Zellij pane list. Nobody needs a vision doc for a Slack thread. Keeping them small protects the rest of the week for work that actually needs depth.
+
+## How I decide what not to build
+
+I keep a short list of smells. If the next feature needs a database, it is probably a new project. If it needs onboarding copy longer than the wizard already has, it is probably vanity. If I am designing for hypothetical users I have never watched struggle, I am inventing homework.
+
+Both of these plugins survived because they came from watching my own hands hesitate. Not from a market segment. That sounds obvious. It is surprisingly easy to forget once GitHub stars enter the chat.
+
+I also timebox the first cut. An evening, maybe two. If the annoyance is not mostly gone by then, either the problem is bigger than I admitted or I am building the wrong shape. Bigger problems deserve bigger tools. These were not bigger problems. They were pebbles in a shoe, and pebbles do not need a platform. They need to be tipped out so you can walk again, not turned into a programme with timelines, stakeholders, and a cute logo.
+
+## So far
+
+I use both most days I am in the terminal. Neither has become a saga. That is the success criteria. If either starts wanting a status page, I will probably delete a folder instead of scheduling a redesign.

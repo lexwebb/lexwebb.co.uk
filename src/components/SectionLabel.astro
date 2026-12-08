@@ -1,0 +1,17 @@
+---
+interface Props {
+  index: string | number;
+  title: string;
+}
+
+const { index, title } = Astro.props;
+const padded = String(index).padStart(2, '0');
+---
+
+<p class="type-label section-label">{padded} / {title}</p>
+
+<style>
+  .section-label {
+    color: var(--muted);
+  }
+</style>

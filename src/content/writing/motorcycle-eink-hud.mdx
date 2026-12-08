@@ -1,0 +1,79 @@
+---
+title: "A motorcycle HUD on e-ink"
+summary: "I wanted the next turn without a glowing phone on the bars. So far that means a bench-tested stack and a lot of honesty about what I have not ridden yet."
+date: 2026-08-17
+repo: lexwebb/moto-hud
+tags: [hardware]
+featured: false
+commits:
+  - sha: e71ae35
+    message: "Replace SVG/canvas rasterization with a scene→1-bit bitmap renderer"
+    url: https://github.com/lexwebb/moto-hud/commit/e71ae35
+  - sha: c82e280
+    message: "Fix Pi BLE advertise/pairing and OsmAnd nav distance on the companion"
+    url: https://github.com/lexwebb/moto-hud/commit/c82e280
+  - sha: 4a623e1
+    message: "Support Waveshare HAT (B) BWR via MOTOHUD_WAVESHARE_BWR"
+    url: https://github.com/lexwebb/moto-hud/commit/4a623e1
+  - sha: ed45ecb
+    message: "Add Docker armv6 BLE cross-compile for Pi Zero"
+    url: https://github.com/lexwebb/moto-hud/commit/ed45ecb
+work: false
+draft: false
+---
+
+A phone on the handlebars is a bad passenger. Bright, fragile, and hungry for glances you should spend on the road. I wanted the next turn, how far, maybe the road name, on something that stays readable in sun and does not try to entertain me.
+
+So I built a small stack aimed at that job: navigation still happens on the phone, a Raspberry Pi Zero is meant to sit on the bike and draw a sparse screen on an e-ink panel, and they talk over Bluetooth. Open source as [moto-hud](https://github.com/lexwebb/moto-hud) if you want the long version. The goal was never a smart bike. It was a calmer glance.
+
+Honest status: I have only ever bench tested it. Desk, fake rides, pairing drama on the workbench. No real rides with the HUD mounted. That gap is the most important sentence in this post.
+
+The brief was almost rude in how small it was. No maps to admire. No weather widget. No clever animations. If it needed a second look to understand, it had already failed.
+
+## Why e-ink helped
+
+E-ink is slow. Updates cost patience. That sounds like a hardware limitation until you notice it is also an editor. You cannot put a mini map on a postcard that refreshes like molasses. You get a turn glyph, a number, a strip of status. Arguments about “just one more field” die early.
+
+I thought I was building hardware. Half the work was negotiating with my own attention. Every time I wanted to add something clever, the panel pushed back. Good. A road I have not taken it on yet still does not care about my feature list.
+
+Sunlight is the other half of the pitch. A phone fights glare. E-ink shrugs. That single property kept me from “just mounting the phone better” every time the project got annoying.
+
+## The unglamorous middle
+
+Most of the pain was not the cute demo. It was pairing that flakes on a Zero, distances that disagreed between the phone app and the firmware, cross-compiling so I was not building arm software the hard way, and a renderer that stopped pretending the world was vector art when the panel only understands ink or not-ink.
+
+OsmAnd (or Maps notifications) feeds an Android companion. Music can tag along if you want. The Pi paints. A couple of buttons send simple commands back. None of that is magic. Getting the loop boring enough on the bench took longer than the first prototype photo.
+
+Bluetooth on a Pi Zero has opinions. Advertising, pairing, reconnecting after the phone naps: each one failed in a slightly different way until I stopped treating “it worked once” as evidence. Even on a desk, power and distance already lie. Vibration and weather will be another chapter when I finally mount it.
+
+The renderer rewrite was the quiet breakthrough. SVG and canvas paths look nice in a browser. On a 1-bit panel they become dithering science projects. Drawing scenes straight into a bitmap I control felt less fancy and more honest. Fewer surprises when the only refresh budget you have is patience.
+
+## Pretend rides, on purpose
+
+There is a little site with an enclosure viewer and a fake ride so I can debug without helmet hair. For now that is not secondary. That is most of the testing I have actually done.
+
+I have also learned which problems are “desk problems.” Soldering guides and button caps matter. So does admitting when a HAT quirk is not worth another evening.
+
+Fake rides saved me from a particular kind of overconfidence. You can polish a UI in an emulator until it feels finished, then hold the panel at glance distance under a lamp and watch your favourite font turn into a suggestion. I started designing for the worst lighting and the quickest look, then checking whether the emulator still made sense.
+
+What fake rides cannot prove: whether I look down less at speed, whether pairing survives a real tank bag, whether the mount angle stays sane over bumps. Those tests are still outstanding.
+
+## What I am not claiming
+
+I am not claiming the HUD is road proven. I am not claiming the original complaint is solved. A glowing phone is still the thing I would take tomorrow if I needed navigation on a ride, because that is what I have actually used.
+
+The project is real software and real hardware on a bench. It is not yet a riding habit. Pretending otherwise would make a nicer blog post and a worse one.
+
+## What I would change next
+
+Before more firmware cleverness, I want a mount and power story boring enough that I trust leaving the house with it. Pretty pixels on a bad bracket are still a bad passenger.
+
+I am also wary of feature creep from the phone side. Every notification source wants a moment on the panel. Most of them will not deserve one at speed. The allow-list stays mean on purpose, even while the speed tests are still imaginary.
+
+If I rebuild anything soon, it will probably be cable routing and enclosure fit, not a redesign of the information architecture. The architecture is already doing its job by refusing to be interesting. Boring mounts beat clever pixels when the road is moving. First I have to put the road in the loop.
+
+## So far
+
+The stack works on the desk. The idea still feels right. The missing piece is the unglamorous one: ride with it, notice what breaks, and stop writing as if that already happened.
+
+If you build something for glances, let the medium be rude. And if you have only bench tested, say so. Rude media keep you honest. So does an honest status line.

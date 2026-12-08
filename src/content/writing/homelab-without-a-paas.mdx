@@ -1,0 +1,66 @@
+---
+title: "Homelab without a PaaS"
+summary: "I got fed up with rented hosts and put the useful stuff on a machine under the desk I can rebuild from a USB stick."
+date: 2026-12-06
+repo: lexwebb/homelab
+tags: [homelab, linux]
+featured: false
+commits: []
+work: false
+draft: false
+---
+
+For a while a lot of my personal stuff lived on someone else’s computer: an app host here, a database there. Fine until the bill jumped, something broke on a weekend, or the free tier got “simplified.”
+
+I already had a chunky PC under the desk doing builds and local AI work. Multiple GPUs, enough RAM to be silly, always slightly too loud. It seemed wasteful to keep paying cloud rent for jobs that machine could do, if I could make it boringly reliable instead of “the box I SSH into and hope.”
+
+So this turned into a homelab project with a mean acceptance test: if the disks die on a Tuesday, can I be roughly back the same day without archaeology?
+
+## What “rented” was costing me
+
+It was not only money. It was the feeling that my tools sat behind a dashboard I did not control. Halyrd, the PR triage app I use daily, lived on Railway for a stretch. When it was up, I forgot about it. When something needed a migrate, a bigger disk, or a quiet place for Postgres that was not mixed into a shared free tier story, I was back in someone else’s UI clicking around.
+
+The same pattern showed up elsewhere. A little git server. A static site. Backups that were “probably fine.” None of it was dramatic. It just added up to a life where the important bits were slightly out of reach.
+
+## Make it repeatable
+
+The bar I set was low and practical. Wipe the machine, plug in a USB installer, run a playbook from the laptop, get back to a known setup. Secrets stay in a vault file on the laptop, not baked into the installer image. The installer is deliberately dull: wipe the disks I name, put root on a mirror, drop an SSH key, reboot. Everything interesting happens later, over SSH, with Ansible.
+
+That sounds obvious written down. The old version of me had a lot of “I’ll remember how this was wired” notes that I did not remember. I have lost evenings to a service that only worked because of a one-off sysctl or a bind mount I forgot to write down. Idempotent playbooks are how I stop doing that. Re-running the playbook should be how I change the server, not a rare ceremony.
+
+I still keep a short list of manual bits, mostly “did you remember the vault password” and “is the tunnel token still valid.” That list is allowed to be short. It is not allowed to be the real documentation.
+
+## Split things up
+
+I used to dump services onto one pet install and hope. One OS, many systemd units, a shared “please do not apt upgrade today” anxiety. Now the useful bits sit in separate containers on a Proxmox host I call forge:
+
+- a privileged AI container with the GPUs for Quartermaster and local models
+- Postgres for my own apps
+- a small Forgejo git server on the tailnet only
+- Halyrd behind a Cloudflare tunnel
+- this website as static files, same tunnel idea
+- a few CI runners that are allowed to be noisy but not allowed to starve the AI work
+
+Most of those guests are firewalled off the home LAN. They can reach what they need; the living room cannot casually poke their ports. Public traffic comes in through a tunnel on purpose, not because everything is exposed “for convenience.”
+
+When the site breaks, it should not take the model store with it. When I fat-finger a Halyrd deploy, Postgres should still be sitting there. That alone was worth the shuffling. It also made backups easier to reason about: dump the databases, archive the unprivileged containers, send the lot offsite overnight.
+
+## Moving Halyrd home
+
+Bringing Halyrd off Railway was the first move that felt like a real win rather than tidy-up. The app and its Postgres landed in their own containers. A tunnel points at Halyrd so I am not opening holes in the home router. Nightly restic goes to a Hetzner Storage Box for the machines that matter, so a dead disk is annoying instead of existential.
+
+Nothing about that paragraph is clever. The clever bit was deciding the hosted version had finished earning its keep. I liked Railway while it was the path of least resistance. I like knowing the data directory’s path better.
+
+The website followed the same pattern later: build static files, drop them in a tiny container, tunnel in. No app server to patch for a personal site that is mostly HTML.
+
+## The messy middle
+
+Of course it was not a clean weekend. Fans needed coaxing so the box was not a hair dryer when idle. CI runners needed disk budgets so cargo caches did not eat the planet. The AI container wanted a memory floor so the kernel steals from everything else before it starts pinching model space. Wi‑Fi failover exists for when someone yanks a cable. I hope I never need it, which is why it is tested rarely and documented twice.
+
+I also had to admit what not to host. Email can stay elsewhere. So can anything where uptime is someone else’s product and my weekend is not the on-call rota. The homelab is for tools I touch every day and data I would be sad to explain away.
+
+## So far
+
+I still use cloud things when they are the easy answer. I just do not want my day-to-day tools to depend on a dashboard I do not control.
+
+The useful test is still the mean one: if this machine dies, can I be back the same day from a stick and the vault file? I am closer to yes than I was in November. That has been enough motivation to keep tidying, one playbook run at a time, usually because something annoyed me, not because I owed the lab a manifesto.

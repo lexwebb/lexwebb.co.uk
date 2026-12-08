@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MetaRow from '../../components/MetaRow.astro';
+import Tag from '../../components/Tag.astro';
+import ExternalLink from '../../components/ExternalLink.astro';
+import Prose from '../../components/Prose.astro';
+import { getProjects } from '../../lib/projects';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout
+  title={project.data.name}
+  description={project.data.summary}
+  active="projects"
+>
+  <article class="container project">
+    <header class="project-hero">
+      <p class="type-meta tagline">{project.data.tag}</p>
+      <h1 class="type-display-l">{project.data.name}</h1>
+      <p class="type-lead standfirst">{project.data.summary}</p>
+      <div class="meta">
+        <MetaRow label="Project" value={project.data.name} />
+        {
+          project.data.repo && (
+            <MetaRow
+              label="Repository"
+              value={project.githubUrl ? project.data.repo : `${project.data.repo} (private)`}
+            />
+          )
+        }
+      </div>
+      <div class="tags">
+        <Tag>{project.data.tag}</Tag>
+      </div>
+      <div class="links type-body">
+        {
+          project.githubUrl && (
+            <ExternalLink href={project.githubUrl}>View on GitHub</ExternalLink>
+          )
+        }
+        {
+          project.data.externalHref && (
+            <ExternalLink href={project.data.externalHref}>
+              {project.data.externalLabel ?? project.data.externalHref}
+            </ExternalLink>
+          )
+        }
+      </div>
+    </header>
+
+    <Prose>
+      <Content />
+    </Prose>
+  </article>
+</BaseLayout>
+
+<style>
+  .project {
+    padding-block: var(--s-7) var(--s-6);
+    max-width: 920px;
+  }
+
+  .project-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    margin-bottom: var(--s-7);
+  }
+
+  .tagline {
+    color: var(--muted);
+  }
+
+  .standfirst {
+    color: var(--muted);
+    max-width: 40ch;
+  }
+
+  .meta {
+    max-width: 480px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-5);
+  }
+</style>

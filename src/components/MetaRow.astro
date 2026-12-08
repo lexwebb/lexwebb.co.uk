@@ -1,0 +1,31 @@
+---
+interface Props {
+  label: string;
+  value: string;
+}
+
+const { label, value } = Astro.props;
+---
+
+<div class="meta-row type-meta">
+  <span class="label">{label}</span>
+  <span class="value">{value}</span>
+</div>
+
+<style>
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: var(--s-3);
+    border-bottom: var(--rule-row);
+  }
+
+  .label {
+    color: var(--muted);
+  }
+
+  .value {
+    text-align: right;
+  }
+</style>

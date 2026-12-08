@@ -1,0 +1,40 @@
+---
+interface Props {
+  repo?: string;
+  title: string;
+  summary: string;
+  href: string;
+  readingTime?: string;
+}
+
+const { repo, title, summary, href, readingTime } = Astro.props;
+---
+
+<a class="post-card" href={href}>
+  {repo && <p class="type-meta repo">{repo}</p>}
+  <h3 class="type-h3 link-title">{title}</h3>
+  <p class="type-body summary">{summary}</p>
+  {readingTime && <p class="type-meta reading">{readingTime}</p>}
+</a>
+
+<style>
+  .post-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    border: 2px solid var(--ink);
+    padding: 28px;
+    height: 100%;
+    color: inherit;
+  }
+
+  .repo,
+  .reading {
+    color: var(--muted);
+  }
+
+  .summary {
+    color: var(--muted);
+    flex: 1;
+  }
+</style>

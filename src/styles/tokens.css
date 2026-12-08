@@ -1,0 +1,37 @@
+:root {
+  /* colour */
+  --ink: #0a0a0a;
+  --paper: #ffffff;
+  --muted: #4a4a4a;
+  --inverse-muted: #d0d0d0;
+  --code-bg: #f0f0ec;
+  --grid-fill: #e4e4e0;
+  --accent: #ff3b00;
+
+  /* type families */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter Tight', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* layout */
+  --container: 1280px;
+  --pad-x: 40px;
+  --gutter: 24px;
+  --rule-section: 2px solid var(--ink);
+  --rule-row: 1px solid var(--ink);
+
+  /* spacing scale */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 40px;
+  --s-7: 56px;
+}
+
+@media (max-width: 639px) {
+  :root {
+    --pad-x: 20px;
+  }
+}

@@ -1,0 +1,82 @@
+---
+title: "When your headset lies to the computer"
+summary: "The dongle stays plugged in, the headset is off, and the OS swears everything is fine. Sonomux started as that annoyance with a policy attached."
+date: 2026-11-10
+repo: lexwebb/sonomux
+tags: [hardware, tooling]
+featured: false
+commits:
+  - sha: e9dfb78
+    message: "fix(daemon): stop false \"frames stalled\" route drops behind a slow Utility"
+    url: https://github.com/lexwebb/sonomux/commit/e9dfb78
+  - sha: 2cd8cae
+    message: "fix(daemon): keep audio routes while GoXLR Utility is slow"
+    url: https://github.com/lexwebb/sonomux/commit/2cd8cae
+  - sha: 77dd38f
+    message: "fix(daemon): poll GoXLR Utility less, judge presence from the poll"
+    url: https://github.com/lexwebb/sonomux/commit/77dd38f
+  - sha: c2766be
+    message: "fix(macos): back off routes that flap, and log why each is dropped"
+    url: https://github.com/lexwebb/sonomux/commit/c2766be
+
+work: false
+draft: false
+---
+
+The USB dongle stays in the machine. The headset is on the desk, cold and dark. The computer insists headphones are selected and ready. Music disappears into a polite void.
+
+I have lost real hours to that lie, and to its cousins. Volume turned in the wrong place so the “smart” processing clips. A mixer loopback that wakes up stuck to the default mic after sleep. Game audio that wanders into the wrong channel because something greedy grabbed unassigned streams.
+
+Desktop audio on a real desk is less a graph and more a rumour mill. I stopped waiting for the OS to grow up and started writing rules that assume it will keep gossiping.
+
+## Annoyance as a brief
+
+[Sonomux](https://github.com/lexwebb/sonomux) did not start as a platform. It started as “stop doing this to me.” When I put the headset on, the desk speakers should hush. When I take it off, the room should come back at roughly the level I left. When I set a path, a nap should not invent a new one.
+
+The useful insight was boring: the operating system reports connectivity. The hardware knows whether anyone is listening. Those are different facts. Prefer the hardware when they disagree.
+
+I wasted a long time treating OS device lists as truth. They are a suggestion with confidence issues. Once I admitted that, the project stopped being “build a prettier mixer” and became “write a suspicious referee.”
+
+## What “policy” means in practice
+
+Once you admit the graph can lie, you write rules like a suspicious stage manager. Pin the browser here. Keep fancy processing from swallowing everything. Walk volume to the thing that actually makes sound so compressors and limiters are not fighting a fader you touched by accident. Watch the mixer utility when it gets slow, instead of tearing routes down because a single check timed out.
+
+I use a GoXLR and wireless headsets, so a lot of the scars are specific. The pattern travels: if a tool can misreport “connected,” build around presence you can verify, not around hope.
+
+Flapping routes were a special hell. Something would drop for a moment, the daemon would “help” by dismantling a careful setup, and I would spend the next call rebuilding paths while pretending to listen. Backing off, logging why a route died, and refusing to panic on a slow utility poll fixed more real evenings than any clever auto-routing ever did.
+
+## Mac and Linux both get to be wrong
+
+I care about PipeWire desks and Mac desks for the same reason: I move between them and I am tired of two different failure cosmologies. The daemon side is Rust; the UI is separate. I do not need the interface to be the brain. I need the brain to stop believing ghosts.
+
+Coverage and neat architecture diagrams are not why this exists. Not going mute mid-call because a dongle lied is why this exists.
+
+On Linux the lies wear PipeWire clothing. On Mac they wear Core Audio clothing. The symptoms rhyme. Device appears, device claims ready, nothing audible, user questions their life choices. Sonomux’s job is to carry the same stubborn policies across both without forcing me to relearn a ritual every time I change chairs.
+
+## The days that made me keep going
+
+There is a particular call where you realise you have been talking into nowhere for two minutes. There is a stream start where game chat is on speakers and Discord is in a void. There is a resume-from-sleep where the loopback has decided the laptop mic is the star again.
+
+Those days are why a policy file exists. Not because I love YAML. Because I got tired of performing the same recovery with a mouse.
+
+I still tweak rules when a new app misbehaves. That is fine. Tweaking a rule is faster than reinventing the desk after every suspend.
+
+## What I refuse to build
+
+I am not building a DAW. I am not building a social audio product. I am not chasing every headset brand on earth. If a setup is simple (one USB headset, no mixer toys), you may never need this, and that is a compliment to your life.
+
+Sonomux stays a desk tool for a messy desk. The moment it wants a growth chart, I will have lost the plot.
+
+## Living with the policy file
+
+The policy file is not sacred. It is a notebook that happens to execute. When a new Electron app invents a private audio device name, I add a pin and move on. When a headset firmware update changes how “present” looks, I adjust the check instead of pretending the OS will suddenly become honest.
+
+That maintenance is small and predictable. The old maintenance was emotional: mute panic, click tour, apology on the call. I will take a dull edit over theatre.
+
+I also keep logs mean and useful. “Route dropped because utility poll timed out” is a sentence I can act on. “Something changed in the graph” is not.
+
+## So far
+
+Audio still misbehaves sometimes. I just fight it with a policy file instead of a ritual of clicking around after every suspend.
+
+If your setup is simpler than mine, you may never need this. If you have ever shouted “why is it still on Headset” at an empty desk, you already understand the whole product.

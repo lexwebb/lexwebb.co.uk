@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MetaRow from '../../components/MetaRow.astro';
+import Tag from '../../components/Tag.astro';
+import Prose from '../../components/Prose.astro';
+import { getPublishedPosts } from '../../lib/posts';
+import { publicGithubUrl } from '../../lib/github-repo';
+import { render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-GB', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
+const publicRepoUrl = await publicGithubUrl(post.data.repo);
+const showBuiltFrom = Boolean(publicRepoUrl) && post.data.commits.length > 0;
+const CommitList = showBuiltFrom
+  ? (await import('../../components/CommitList.astro')).default
+  : null;
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.summary}
+  active="writing"
+>
+  <article class="container post">
+    <header class="post-hero">
+      {post.data.repo && <p class="type-meta repo">{post.data.repo}</p>}
+      <h1 class="type-display-l">{post.data.title}</h1>
+      <p class="type-lead standfirst">{post.data.summary}</p>
+      <div class="meta">
+        <MetaRow label="Date" value={date} />
+        <MetaRow label="Reading time" value={post.readingTime} />
+        {
+          post.data.work && (
+            <MetaRow label="Origin" value="Day-job work (non-proprietary)" />
+          )
+        }
+      </div>
+      {
+        post.data.tags.length > 0 && (
+          <div class="tags">
+            {post.data.tags.map((tag) => (
+              <Tag>{tag}</Tag>
+            ))}
+          </div>
+        )
+      }
+    </header>
+
+    <div class:list={['post-grid', { 'has-sidebar': showBuiltFrom }]}>
+      <Prose>
+        <Content />
+      </Prose>
+      {
+        showBuiltFrom && CommitList && publicRepoUrl && (
+          <CommitList commits={post.data.commits} repoUrl={publicRepoUrl} />
+        )
+      }
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .post {
+    padding-block: var(--s-7) var(--s-6);
+  }
+
+  .post-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    max-width: 920px;
+    margin-bottom: var(--s-7);
+  }
+
+  .repo {
+    color: var(--muted);
+  }
+
+  .standfirst {
+    color: var(--muted);
+    max-width: 36ch;
+  }
+
+  .meta {
+    max-width: 420px;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-7);
+    align-items: start;
+  }
+
+  .post-grid.has-sidebar {
+    grid-template-columns: minmax(0, 1fr) 280px;
+  }
+
+  @media (max-width: 1023px) {
+    .post-grid.has-sidebar {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

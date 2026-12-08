@@ -1,0 +1,67 @@
+---
+title: "Adventure Mind: an AI for the table"
+summary: "I did not want a chatbot with dice stickers. I wanted something that helps on a Tuesday night without stealing the session."
+date: 2024-06-09
+repo: lexwebb/adventure-mind
+tags: [ai]
+featured: false
+commits: []
+work: false
+draft: false
+---
+
+Tabletop nights have a rhythm. People lean in. Someone forgets a rule. A note dies halfway out of someone’s mouth. The GM stares at a blank bit of world and needs a nudge, not a takeover.
+
+Most “AI for TTRPGs” demos I saw wanted to be the main character. Confident, chatty, a little pleased with themselves. I wanted a quiet assistant that knows when to shut up. The bar was not “impressive in a launch video.” The bar was “still welcome after the novelty wore off.”
+
+That preference sounds soft until you have watched a table lose its nerve because a tool interrupted the wrong silence. Silence at a good session is load-bearing. Fill it carelessly and you do not get efficiency. You get a slightly worse night with friends.
+
+## What “help” meant at the table
+
+Adventure Mind grew from ordinary session pain. Look up a ruling without breaking the scene. Catch a note before it evaporates. Offer a spark when improvisation stalls, then get out of the way.
+
+Wrong confident answers are worse than slow careful ones. People will remember the time the tool invented a rule. Latency matters because silence at the table is social, not technical. Tone matters because the thing sits next to friendship, snacks, and someone’s carefully painted miniatures.
+
+I cared less about “wow” demos and more about whether a GM would still want it after the third consecutive Tuesday. Novelty dies fast. Trust dies faster if you hallucinate a spell duration in front of five people who were already mid-argument.
+
+Notes were the underrated feature. Half the good ideas at a table evaporate between “we should remember that” and the end of the pizza. A capture path that does not demand a ceremony is worth more than a story generator with a cape.
+
+## Keeping it campaign-shaped
+
+It is a side project with a public face at [adventuremind.app](https://adventuremind.app). Website, shared code, a database, a sidecar that queues model work so the UI is not stuck staring at a spinner. The repo stays private. The product stayed personal-scale on purpose.
+
+I did not want a platform for every campaign on earth. I wanted something that fit five people on a Tuesday. Campaign-shaped beats SaaS-shaped when your users can all fit around one table.
+
+Queuing model work in a sidecar sounds like infrastructure vanity until you watch a UI freeze while someone is narrating. The table should never stare at a spinner because the model is thinking. Humans keep talking. The assistant catches up when it can.
+
+Staying personal-scale also meant saying no to features that only make sense if you are chasing seats. Team billing, org trees, marketplace energy: all of that would have pulled the product away from the night it was built for.
+
+## What I got wrong
+
+Early on I overestimated how much “clever” players wanted mid-scene. They wanted less friction, not a co-GM with opinions. Dialling the personality down improved the tool more than adding capabilities.
+
+I also underestimated setup anxiety. If connecting a campaign feels like deploying software, people will just use a shared doc. The onboarding had to feel closer to “open the notebook” than “configure the stack.”
+
+And I learned that “AI” in the marketing can scare the exact people who would benefit. Friends who happily use spell apps get wary when the word model shows up. Showing the quiet behaviour mattered more than naming the fashionable technique.
+
+## Why I still think about it
+
+Adventure Mind is older than Quartermaster and quieter than the AI-ops work. Building it early left a mark. It was the first clear proof that I care about tools that respect a human evening instead of eating it.
+
+That shows up at work too, in smaller ways: do not make the assistant the hero of someone else’s workflow. Be useful, be interruptible, leave the room better than you found it.
+
+Whenever I design an agent now, I borrow the table test. Would I tolerate this voice during a scene I care about? If it would feel like a guest who will not leave, the defaults are wrong.
+
+## What I would still protect
+
+If I picked the project up hard again, I would protect the whisper defaults first. No unsolicited plot twists. No correcting a player mid-joke. No “actually, according to the SRD” energy unless someone asked.
+
+I would also protect the campaign boundary. One table’s notes are not training data for another table’s evening. That sounds like an enterprise privacy slide. At five people with pizza, it is just manners.
+
+The product can stay small forever and still have been worth building. Not everything needs a growth arc to justify the lessons it taught. Some tools earn their keep by changing how you treat the next tool. That is enough of a success metric for a side project that started with pizza night friction.
+
+## So far
+
+It is not the centre of my week anymore. I still like that it exists, and I still use the same test when I reach for an agent elsewhere: would I want this talking during a session I care about?
+
+If the answer is “only if it whispers,” the design is probably pointed the right way.

@@ -1,0 +1,22 @@
+---
+name: Halyrd
+summary: "Engineering cockpit for PR triage: review threads, CI context, and LLM-assisted replies and fixes."
+tag: lexwebb/halyrd
+repo: lexwebb/halyrd
+order: 2
+---
+
+Halyrd pulls code review and project-management signals into one place, then uses LLMs to summarize threads, suggest replies and fixes, and help you act without hopping between tools.
+
+## Shape
+
+It started as a local PR triage CLI. It is growing into a hosted control plane with **local runners**: repository access, git worktrees, and your own AI CLI stay on your machine; the cloud side coordinates registration and jobs.
+
+## What you get
+
+- One combined view of PRs, review threads, and CI context
+- Classification and draft replies for review comments
+- Worktree-based fix flows driven from the same cockpit
+- A path toward runners that keep sensitive repos off the hosted box
+
+The repository is private while that platform layer settles. This page is the public description.

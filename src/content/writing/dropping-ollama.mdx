@@ -1,0 +1,73 @@
+---
+title: "Dropping Ollama: running llama.cpp myself"
+summary: "Ollama got me started. Then I spent months maintaining two ways to do the same job and called it being pragmatic."
+date: 2026-11-17
+repo: lexwebb/quartermaster
+tags: [ai, homelab]
+featured: true
+commits:
+  - sha: 04281d2
+    message: "docs(llama): D5 - llama.cpp replaces Ollama as the only local engine"
+  - sha: 604b561
+    message: "feat: remove Ollama runtime (D7)"
+  - sha: 87f9749
+    message: "Remove Ollama: drop the store importer; retired ollama kinds run on llama.cpp"
+  - sha: dcb136c
+    message: "Initiatives route to the local llama.cpp model; no ollama fallback"
+work: false
+draft: false
+---
+
+Ollama is a great on-ramp. Pull a model, chat on your machine, feel like you have a lab. That is how Quartermaster started talking to local models, and I would still point a curious friend at it.
+
+The trouble started when I stopped being curious and started being picky. I cared which machine held which weights. I cared what happened when a game grabbed the GPU. I cared whether yesterday’s “same” model was actually the same file. Ollama was happy to keep those answers fuzzy. I was writing software that needed them not to be.
+
+## What I was actually fighting
+
+Quartermaster runs across a few boxes at home: a Linux machine with a proper GPU, a couple of Macs, a quieter CPU box. Together they have a lot of memory for models. No single one has enough for the big stuff I wanted to try. I also wanted gaming mode to mean “get out of the way,” not “negotiate with another daemon and hope.”
+
+With Ollama in the middle, failures felt like weather. Models lived in a cache I did not love inspecting. Device choice felt like asking nicely. When something stalled, the logs were someone else’s story of the world.
+
+That might be fine for a chat window you open once a week. It is a bad foundation for an agent that decides when to load, when to unload, and which machine should take the next job. I kept finding myself explaining behaviour I could not prove. “It should be on the Linux box.” “It should have unloaded when I hit gaming mode.” Should is not an operations plan.
+
+The other annoyance was quieter. Every time I wanted a small behaviour change (a stricter idle timeout, a checksum I trusted, a binary pin I could reinstall from), I was negotiating with a product that had its own roadmap. Friendly products are still products. Quartermaster needed a subordinate, not a roommate.
+
+## The polite compromise
+
+I tried the soft version of the fix: make my own llama.cpp path the default, keep Ollama around “for people who already run it” and as a fallback when a machine could not build a matching binary.
+
+On paper that was friendly. In the codebase it meant two ways to size context, two ways to track what was using the GPU, and a mesh path that existed mostly so the old world could still phone home. Every new feature had a quiet fork in the road: implement it twice, or only on the new stack and pretend the old one was “supported.”
+
+I told myself it was pragmatism. It was me delaying a breakup.
+
+Dual support also lied about cost. The second path did not just sit there unused. It stole attention in reviews, in docs, in the little “what if someone still has Ollama” comments that kept surviving. Soft landings are expensive when you are the only passenger.
+
+## Cutting it down to one
+
+The honest cutover was dull in a good way. Pin the llama.cpp builds we ship. Keep models in a library under Quartermaster’s own directory: download them on purpose, checksum them, import the old Ollama files as hardlinks if you already paid for the download. Load models when needed, unload them when idle, and have one idea of “busy” the rest of the app can trust.
+
+Other chat servers can still be “bring your own URL.” Quartermaster will call them. It will not pretend to operate them.
+
+Old config keys still load so nobody’s `config.json` bricks overnight. They just do not steer anything anymore. That felt kinder than a hard break, and it avoided a weekend of support theatre for an audience of me.
+
+The import path mattered more than the delete PR. Telling past-me “re-download 40GB because I changed process supervision” would have been rude. Hardlinks from the old library into the new one were the boring kindness that made the cut feel fair.
+
+## The messy middle
+
+Of course I did not do this in one clean PR. There was a stretch where both engines shared a GPU with elaborate manners. There were docs that said “Ollama stays” and then docs that took it back. The remove landed after the new path was good enough for daily use (titles, embeddings, the boring calls), not after a manifesto.
+
+I also learned what “good enough” meant the hard way. Fancy chat demos can look fine while the boring jobs flake. Quartermaster lives on the boring jobs. Once those were stable on llama.cpp alone, keeping Ollama started to look like nostalgia with a memory leak.
+
+There were false starts. A week where gaming mode still left something warm on the GPU. A day where a Mac build and a Linux build disagreed about what “loaded” meant. None of that made me miss the dual stack. It made me glad there was only one place to fix.
+
+## What I would tell past me
+
+Stop calling two engines pragmatism. Pick the one you are willing to operate. Keep the friendly on-ramp as a recommendation for strangers, not as a dependency you half maintain.
+
+If you need a soft landing, soft-land the data, not the architecture. Import the weights. Preserve the config keys. Delete the second brain.
+
+## So far
+
+I still think Ollama is the right first tool for a lot of people. It stopped being the right dependency once Quartermaster *was* the thing deciding what runs where.
+
+The week of ripping it out hurt less than the months of dual-engine glue. If I am building the control for local models, I want fewer places for the truth to hide, and one binary I can point at when something is weird.

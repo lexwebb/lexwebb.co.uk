@@ -1,0 +1,24 @@
+---
+name: Quartermaster
+summary: Personal AI-ops agent that watches PRs, Slack, and local coding sessions, then acts with a local memory brain.
+tag: lexwebb/quartermaster
+repo: lexwebb/quartermaster
+order: 1
+---
+
+Quartermaster is the control plane I run for my own engineering work. It watches pull requests, Slack, and a fleet of local AI coding sessions, keeps a memory brain on disk, and takes actions I would otherwise do by hand.
+
+## Local inference
+
+QM used to lean on Ollama. It now supervises **llama.cpp** itself: pinned builds, a GGUF library under QM’s own directory, load-on-demand with idle unload and leases, and mesh-aware multi-machine planning when one box is not enough.
+
+That cutover is written up in [Dropping Ollama](/writing/dropping-ollama).
+
+## What it is for
+
+- Keep an eye on review threads and CI without living in the browser
+- Route routine local work to models that fit this machine
+- Remember decisions and project context across sessions
+- Stay useful offline / on a LAN mesh, not only through a cloud API
+
+The source is private. This page is the public summary.
